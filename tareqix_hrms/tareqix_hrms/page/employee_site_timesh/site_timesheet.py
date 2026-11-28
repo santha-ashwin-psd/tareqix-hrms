@@ -308,7 +308,7 @@ def get_site_employees(site=None, date=None):
     if site:
         rows = frappe.get_list(
             DEPLOYMENT_DT,
-            filters={DEP_SITE: site, DEP_EMPLOYEE: ["is", "set"]},
+            filters={DEP_SITE: site,"custom_active": 1, DEP_EMPLOYEE: ["is", "set"]},
             fields=[DEP_EMPLOYEE],
             group_by=DEP_EMPLOYEE,
             limit_page_length=0,
@@ -745,8 +745,6 @@ def get_pending_in_records(employee_ids=None):
 
 
 
-
-
 @frappe.whitelist(methods=["POST"])
 def submit_timesheet(site=None, date=None, rows=None):
     if not site:
@@ -799,8 +797,6 @@ def submit_timesheet(site=None, date=None, rows=None):
 
         if out_time and not in_time:
 
-            # If the frontend supplied a pending IN record,
-            # validate that record.
             if pending_in_record:
                 try:
                     pending_in_doc = frappe.get_doc(
@@ -815,8 +811,6 @@ def submit_timesheet(site=None, date=None, rows=None):
                     continue
 
             else:
-                # Automatically find an incomplete IN record
-                # for this employee.
                 pending_rows = frappe.get_all(
                     TIMESHEET_DT,
                     filters={
@@ -961,6 +955,8 @@ def submit_timesheet(site=None, date=None, rows=None):
 
             # =================================================
             # CREATE IN RECORD
+            # Only for a new IN submission.
+            # Never create another IN during completion.
             # =================================================
 
             if in_time and not pending_in_doc:
@@ -1048,8 +1044,3 @@ def submit_timesheet(site=None, date=None, rows=None):
         "created": created,
         "errors": errors
     }
-
-
-
-
-

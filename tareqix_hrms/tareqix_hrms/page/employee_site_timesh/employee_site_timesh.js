@@ -4455,24 +4455,59 @@ row.attr('data-out-date', $('#est-date').val());
 
         // Collect row values (no calculation here)
 
-        const payload = rows.toArray().map(element => {
+        // const payload = rows.toArray().map(element => {
 
-            const row = $(element);
+        //     const row = $(element);
 
-            return {
-                employee: row.attr('data-employee') || '',
-                trade: row.find('.est-trade-value').text().trim(),
-                civil_id: row.find('.est-civil-id-value').text().trim(),
-                attendance: row.find('.est-attendance').val(),
-                in_time: row.find('.est-in').val() || null,
-                pending_in_record:row.attr('data-pending-in-record') || null,
-                out_time: row.find('.est-out').val() || null,
-                break_time: row.find('.est-break').val() || null,
-                ot_day: row.find('.est-ot_day').val() || null,
-                ot_night: row.find('.est-ot_night').val() || null
-            };
+        //     return {
+        //         employee: row.attr('data-employee') || '',
+        //         trade: row.find('.est-trade-value').text().trim(),
+        //         civil_id: row.find('.est-civil-id-value').text().trim(),
+        //         attendance: row.find('.est-attendance').val(),
+        //         in_time: row.find('.est-in').val() || null,
+        //         pending_in_record:row.attr('data-pending-in-record') || null,
+        //         out_time: row.find('.est-out').val() || null,
+        //         break_time: row.find('.est-break').val() || null,
+        //         ot_day: row.find('.est-ot_day').val() || null,
+        //         ot_night: row.find('.est-ot_night').val() || null
+        //     };
 
-        });
+        // });
+
+
+
+
+
+
+
+const payload = rows.toArray().map(element => {
+
+    const row = $(element);
+
+    const pending_in_record =
+        row.attr('data-pending-in-record') || null;
+
+    return {
+        employee: row.attr('data-employee') || '',
+        trade: row.find('.est-trade-value').text().trim(),
+        civil_id: row.find('.est-civil-id-value').text().trim(),
+        attendance: row.find('.est-attendance').val(),
+
+        // Existing IN record: do not submit another IN.
+        in_time: pending_in_record
+            ? null
+            : (row.find('.est-in').val() || null),
+
+        pending_in_record: pending_in_record,
+
+        out_time: row.find('.est-out').val() || null,
+        break_time: row.find('.est-break').val() || null,
+        ot_day: row.find('.est-ot_day').val() || null,
+        ot_night: row.find('.est-ot_night').val() || null
+    };
+
+});
+
 
         try {
 

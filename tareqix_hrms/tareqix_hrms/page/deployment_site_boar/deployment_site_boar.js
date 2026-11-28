@@ -105,6 +105,22 @@ class DeploymentSiteBoard {
                     border: 1px solid var(--border-color);
                     border-radius: 10px;
                     padding: 12px;
+
+                    /* Kanban Column Drag */
+.deployment-board-column {
+    cursor: grab;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.deployment-board-column.column-dragging {
+    opacity: 0.35;
+    transform: scale(0.97);
+}
+
+.deployment-board-column.column-drag-over {
+    border: 2px dashed var(--primary);
+    background: var(--blue-50);
+}
                 }
 
                 .deployment-board-column.drag-over {
@@ -200,6 +216,17 @@ class DeploymentSiteBoard {
                     color: var(--text-muted);
                 }
 
+                /* Column Drag Placeholder */
+.deployment-board-column-placeholder {
+    flex: 0 0 300px;
+    width: 300px;
+    min-height: 400px;
+    border: 2px dashed var(--primary);
+    border-radius: 10px;
+    background: var(--blue-50);
+    box-sizing: border-box;
+}
+
             </style>
         `;
 
@@ -279,6 +306,7 @@ class DeploymentSiteBoard {
 
             html += `
                 <div class="deployment-board-column"
+                     draggable="true"
                      data-site="${encodeURIComponent(site)}"
                      data-column="${index}">
 
@@ -334,45 +362,97 @@ class DeploymentSiteBoard {
        SECTION 6: DEPLOYMENT CARD
     ===================================================== */
 
-    render_card(record) {
+    // render_card(record) {
 
-        const safe = (value) => {
-            return frappe.utils.escape_html(String(value || '-'));
-        };
+    //     const safe = (value) => {
+    //         return frappe.utils.escape_html(String(value || '-'));
+    //     };
 
-        return `
-            <div class="deployment-board-card"
-                 draggable="true"
-                 data-name="${safe(record.name)}">
+    //     return `
+    //         <div class="deployment-board-card"
+    //              draggable="true"
+    //              data-name="${safe(record.name)}">
 
-                <div class="deployment-card-id">
-                    ${safe(record.name)}
-                </div>
+    //             <div class="deployment-card-id">
+    //                 ${safe(record.name)}
+    //             </div>
 
-                <div class="deployment-card-name">
-                    ${safe(record.custom_employee_name)}
-                </div>
+    //             <div class="deployment-card-name">
+    //                 ${safe(record.custom_employee_name)}
+    //             </div>
 
-                <div class="deployment-card-detail">
-                    Trade: ${safe(record.custom_trade)}
-                </div>
+    //             <div class="deployment-card-detail">
+    //                 Trade: ${safe(record.custom_trade)}
+    //             </div>
 
-                <div class="deployment-card-detail">
-                    Employee Type: ${safe(record.custom_employee_type)}
-                </div>
+    //             <div class="deployment-card-detail">
+    //                 Employee Type: ${safe(record.custom_employee_type)}
+    //             </div>
 
-                <div class="deployment-card-detail">
-                    Supplier: ${safe(record.custom_supplier || record.custom_vendor)}
-                </div>
+    //             <div class="deployment-card-detail">
+    //                 Supplier: ${safe(record.custom_supplier || record.custom_vendor)}
+    //             </div>
 
-                <div class="deployment-card-detail">
-                    Mobile: ${safe(record.custom_mobile_no)}
-                </div>
+    //             <div class="deployment-card-detail">
+    //                 Mobile: ${safe(record.custom_mobile_no)}
+    //             </div>
 
+    //         </div>
+    //     `;
+    // }
+
+
+
+
+
+
+
+
+
+
+render_card(record) {
+
+    const safe = (value) => {
+        return frappe.utils.escape_html(String(value || '-'));
+    };
+
+    // custom_active controls only Employee details
+    const employee_html = Number(record.custom_active) === 1 ? `
+        <div class="deployment-card-name">
+            ${safe(record.custom_employee_name)}
+        </div>
+
+        <div class="deployment-card-detail">
+            Trade: ${safe(record.custom_trade)}
+        </div>
+
+        <div class="deployment-card-detail">
+            Employee Type: ${safe(record.custom_employee_type)}
+        </div>
+
+        <div class="deployment-card-detail">
+            Supplier: ${safe(record.custom_supplier || record.custom_vendor)}
+        </div>
+
+        <div class="deployment-card-detail">
+            Mobile: ${safe(record.custom_mobile_no)}
+        </div>
+    ` : '';
+
+    return `
+        <div class="deployment-board-card"
+             draggable="true"
+             data-name="${safe(record.name)}">
+
+            <div class="deployment-card-id">
+                ${safe(record.name)}
             </div>
-        `;
-    }
 
+            ${employee_html}
+
+        </div>
+    `;
+}
 
     /* =====================================================
        SECTION 7: DRAG AND DROP EVENTS
@@ -386,28 +466,33 @@ class DeploymentSiteBoard {
 
         // Start dragging a card
         $board.on(
-            'dragstart.deploymentBoard',
-            '.deployment-board-card',
-            (event) => {
+    'dragstart.deploymentBoard',
+    '.deployment-board-card',
+    (event) => {
 
-                if (this.moving) {
-                    event.preventDefault();
-                    return;
-                }
+        if (this.moving) {
+            event.preventDefault();
+            return;
+        }
 
-                const card = event.currentTarget;
+        // Prevent column drag from being treated as Employee drag
+        if ($(event.target).closest('.deployment-board-column-placeholder').length) {
+            event.preventDefault();
+            return;
+        }
 
-                event.originalEvent.dataTransfer.setData(
-                    'text/plain',
-                    card.dataset.name
-                );
+        const card = event.currentTarget;
 
-                event.originalEvent.dataTransfer.effectAllowed = 'move';
-
-                $(card).addClass('dragging');
-            }
+        event.originalEvent.dataTransfer.setData(
+            'text/plain',
+            card.dataset.name
         );
 
+        event.originalEvent.dataTransfer.effectAllowed = 'move';
+
+        $(card).addClass('dragging');
+    }
+);
 
         // Finish dragging
         $board.on(
@@ -472,6 +557,10 @@ class DeploymentSiteBoard {
                 const deployment = event.originalEvent.dataTransfer
                     .getData('text/plain');
 
+                if (!deployment || deployment.startsWith('COLUMN:')) {
+    return;
+}
+
                 const new_site = decodeURIComponent(
                     column.dataset.site || ''
                 );
@@ -483,6 +572,152 @@ class DeploymentSiteBoard {
                 this.update_site(deployment, new_site);
             }
         );
+
+
+
+
+
+        // =====================================================
+        // KANBAN COLUMN DRAG AND DROP
+        // =====================================================
+
+        let draggedColumn = null;
+        let columnPlaceholder = null;
+
+        // Start dragging a Project column
+        $board.on(
+            'dragstart.deploymentBoard',
+            '.deployment-board-column',
+            (event) => {
+
+                // Ignore Employee card drag
+                if ($(event.target).closest('.deployment-board-card').length) {
+                    return;
+                }
+
+                draggedColumn = event.currentTarget;
+
+                // Create placeholder with same width
+                columnPlaceholder = document.createElement('div');
+
+                columnPlaceholder.className =
+                    'deployment-board-column-placeholder';
+
+                columnPlaceholder.style.width =
+                    draggedColumn.offsetWidth + 'px';
+
+                columnPlaceholder.style.flex =
+                    '0 0 ' + draggedColumn.offsetWidth + 'px';
+
+                draggedColumn.parentNode.insertBefore(
+                    columnPlaceholder,
+                    draggedColumn
+                );
+
+                event.originalEvent.dataTransfer.setData(
+                    'text/plain',
+                    'COLUMN:' + draggedColumn.dataset.site
+                );
+
+                event.originalEvent.dataTransfer.effectAllowed = 'move';
+
+                setTimeout(() => {
+                    $(draggedColumn).addClass('column-dragging');
+                }, 0);
+            }
+        );
+
+        // Allow dropping over another column
+        $board.on(
+            'dragover.deploymentBoard',
+            '.deployment-board-column',
+            (event) => {
+
+                if (!draggedColumn || !columnPlaceholder) {
+                    return;
+                }
+
+                event.preventDefault();
+
+                const targetColumn = event.currentTarget;
+
+                if (targetColumn === draggedColumn) {
+                    return;
+                }
+
+                const rect = targetColumn.getBoundingClientRect();
+
+                const after =
+                    event.originalEvent.clientX >
+                    rect.left + rect.width / 2;
+
+                if (after) {
+                    targetColumn.parentNode.insertBefore(
+                        columnPlaceholder,
+                        targetColumn.nextSibling
+                    );
+                } else {
+                    targetColumn.parentNode.insertBefore(
+                        columnPlaceholder,
+                        targetColumn
+                    );
+                }
+            }
+        );
+
+        // Drop column at placeholder position
+        $board.on(
+            'drop.deploymentBoard',
+            '.deployment-board-column',
+            (event) => {
+
+                if (!draggedColumn || !columnPlaceholder) {
+                    return;
+                }
+
+                event.preventDefault();
+                event.stopImmediatePropagation();
+
+                columnPlaceholder.parentNode.insertBefore(
+                    draggedColumn,
+                    columnPlaceholder
+                );
+
+                columnPlaceholder.remove();
+
+                $(draggedColumn).removeClass('column-dragging');
+
+                $board.find('.deployment-board-column')
+                    .removeClass('column-drag-over');
+
+                draggedColumn = null;
+                columnPlaceholder = null;
+            }
+        );
+
+        // Finish dragging
+        $board.on(
+            'dragend.deploymentBoard',
+            '.deployment-board-column',
+            () => {
+
+                if (draggedColumn) {
+                    $(draggedColumn).removeClass('column-dragging');
+                }
+
+                if (columnPlaceholder) {
+                    columnPlaceholder.remove();
+                }
+
+                $board.find('.deployment-board-column')
+                    .removeClass('column-drag-over');
+
+                draggedColumn = null;
+                columnPlaceholder = null;
+            }
+        );
+
+
     }
 
 
