@@ -1,9 +1,10 @@
 
 // /* ================================================================
-//    TAREQIX HRMS | OMAN MODERN THEME  (v5)
+//    TAREQIX HRMS | OMAN MODERN THEME  (v6)
 //    Frappe v16 - light theme + Oman hero + KPI cards
 //    - Works with Frappe SPA navigation (no page reload needed)
 //    - Theme applies ONLY inside the Tareqix HRMS workspace
+//    - v6: responsive menu drawer (hamburger) for phone / tablet
 //    ================================================================ */
 
 // (function () {
@@ -17,13 +18,19 @@
 //     const THEME_CLASS = "tareqix-hrms-theme";
 //     const STYLE_ID = "tareqix-oman-executive-css";
 //     const FONT_ID = "tareqix-oman-font";
-//     const ASSET_VERSION = "5"; // bump when CSS/JS changes
+//     const ASSET_VERSION = "6"; // bump when CSS/JS changes
 
 //     const STYLE_URL = "/assets/tareqix_hrms/css/hrms_theme.css";
 //     const FONT_URL =
 //         "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap";
 
 //     const KPI_CACHE_MS = 15000;
+
+//     /* Responsive drawer (phone + tablet). Must match the CSS breakpoint. */
+//     const DRAWER_CLASS = "tx-drawer-open";
+//     const DRAWER_MAX_WIDTH = 1024;
+//     const NAV_BTN_ID = "tx-nav-toggle";
+//     const NAV_BACKDROP_ID = "tx-nav-backdrop";
 
 //     /* Pages that receive the hero + KPI cards (List view only) */
 //     const KPI_PAGES = {
@@ -193,6 +200,10 @@
 //         '<circle cx="459" cy="34" r="17" fill="#139C84"/>' +
 //         "</svg>";
 
+//     const NAV_ICON_SVG =
+//         '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">' +
+//         '<path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+
 
 //     /* ============================================================
 //        STATE
@@ -302,6 +313,77 @@
 //                so the stylesheet can safely stay loaded. */
 //             loadAsset(STYLE_ID, STYLE_URL + "?v=" + ASSET_VERSION);
 //             loadAsset(FONT_ID, FONT_URL);
+//         }
+//     }
+
+
+//     /* ============================================================
+//        RESPONSIVE MENU DRAWER (phone + tablet)
+//        - hamburger button + dark backdrop, shown by CSS only
+//          on screens <= 1024px
+//        - on laptop / desktop the normal sidebar is used and these
+//          two elements stay hidden
+//     ============================================================ */
+
+//     function setDrawerAria(open) {
+//         const btn = document.getElementById(NAV_BTN_ID);
+
+//         if (btn) {
+//             btn.setAttribute("aria-expanded", open ? "true" : "false");
+//             btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+//         }
+//     }
+
+//     function closeDrawer() {
+//         document.documentElement.classList.remove(DRAWER_CLASS);
+//         setDrawerAria(false);
+//     }
+
+//     function toggleDrawer() {
+//         const open = document.documentElement.classList.toggle(DRAWER_CLASS);
+//         setDrawerAria(open);
+//     }
+
+//     /* Idempotent: creates the button/backdrop once, removes them outside Tareqix. */
+//     function ensureNav(enabled) {
+//         const btn = document.getElementById(NAV_BTN_ID);
+//         const backdrop = document.getElementById(NAV_BACKDROP_ID);
+
+//         if (!enabled) {
+//             closeDrawer();
+
+//             if (btn) { btn.remove(); }
+//             if (backdrop) { backdrop.remove(); }
+
+//             return;
+//         }
+
+//         if (!document.body) {
+//             return;
+//         }
+
+//         if (!btn) {
+//             const button = document.createElement("button");
+
+//             button.id = NAV_BTN_ID;
+//             button.type = "button";
+//             button.className = "tx-nav-toggle";
+//             button.setAttribute("aria-label", "Open menu");
+//             button.setAttribute("aria-expanded", "false");
+//             button.innerHTML = NAV_ICON_SVG;
+//             button.addEventListener("click", toggleDrawer);
+
+//             document.body.appendChild(button);
+//         }
+
+//         if (!backdrop) {
+//             const shade = document.createElement("div");
+
+//             shade.id = NAV_BACKDROP_ID;
+//             shade.className = "tx-nav-backdrop";
+//             shade.addEventListener("click", closeDrawer);
+
+//             document.body.appendChild(shade);
 //         }
 //     }
 
@@ -585,7 +667,12 @@
 //         }
 
 //         if (!enabled) {
-//             return !document.querySelector("[data-tx-generated]");
+//             return !document.querySelector("[data-tx-generated]") &&
+//                 !document.getElementById(NAV_BTN_ID);
+//         }
+
+//         if (!document.getElementById(NAV_BTN_ID)) {
+//             return false;
 //         }
 
 //         const route = getRoute();
@@ -660,6 +747,7 @@
 //         const enabled = isHrmsRoute();
 
 //         setThemeState(enabled);
+//         ensureNav(enabled);
 
 //         if (!enabled) {
 //             removeGenerated();
@@ -679,6 +767,9 @@
 //     }
 
 //     function onRouteChange() {
+//         /* 0) Close the phone/tablet menu drawer after navigation. */
+//         closeDrawer();
+
 //         /* 1) Instant: switch the theme class with no delay (no flash). */
 //         setThemeState(isHrmsRoute());
 
@@ -723,6 +814,38 @@
 //         observer.observe(document.body, { childList: true, subtree: true });
 //     }
 
+//     function bindDrawerEvents() {
+//         /* Tap a real menu link -> close the drawer (section toggles stay open). */
+//         document.addEventListener("click", function (event) {
+//             if (!document.documentElement.classList.contains(DRAWER_CLASS)) {
+//                 return;
+//             }
+
+//             const target = event.target;
+
+//             if (
+//                 target && target.closest &&
+//                 target.closest('.body-sidebar a[href]:not([href="#"])')
+//             ) {
+//                 window.setTimeout(closeDrawer, 60);
+//             }
+//         });
+
+//         /* Esc closes the drawer. */
+//         document.addEventListener("keydown", function (event) {
+//             if (event.key === "Escape") {
+//                 closeDrawer();
+//             }
+//         });
+
+//         /* Rotating / resizing to a wide screen closes the drawer. */
+//         window.addEventListener("resize", function () {
+//             if (window.innerWidth > DRAWER_MAX_WIDTH) {
+//                 closeDrawer();
+//             }
+//         });
+//     }
+
 //     function initialize() {
 //         if (initialized || window.__tareqixThemeInitialized) {
 //             return;
@@ -749,6 +872,7 @@
 //             });
 //         }
 
+//         bindDrawerEvents();
 //         startObserver();
 //         sync();
 //         scheduleSync(400);
@@ -797,33 +921,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* ================================================================
    TAREQIX HRMS | OMAN MODERN THEME  (v6)
    Frappe v16 - light theme + Oman hero + KPI cards
@@ -843,7 +940,7 @@
     const THEME_CLASS = "tareqix-hrms-theme";
     const STYLE_ID = "tareqix-oman-executive-css";
     const FONT_ID = "tareqix-oman-font";
-    const ASSET_VERSION = "6"; // bump when CSS/JS changes
+    const ASSET_VERSION = "7"; // bump when CSS/JS changes
 
     const STYLE_URL = "/assets/tareqix_hrms/css/hrms_theme.css";
     const FONT_URL =
@@ -869,6 +966,11 @@
             description: "Manage manpower vendors and supply partners across Oman.",
             eyebrow: "Supplier management"
         },
+        "Customer": {
+            ar: "العملاء",
+            description: "Manage your customers and client accounts that use your manpower services.",
+            eyebrow: "Customer management"
+        },
         "Company": {
             ar: "الشركات",
             description: "Manage your companies and legal entities that supply and deploy your workforce.",
@@ -885,6 +987,12 @@
             eyebrow: "Workforce management"
         },
         "Site Detail": {
+            ar: "تفاصيل المواقع",
+            description: "Manage client sites and project locations where your workforce is deployed.",
+            eyebrow: "Site management"
+        },
+        "Project": {
+            title: "Site Details",
             ar: "تفاصيل المواقع",
             description: "Manage client sites and project locations where your workforce is deployed.",
             eyebrow: "Site management"
@@ -1231,7 +1339,7 @@
             escapeHtml(meta.eyebrow || "Tareqix HRMS") +
             " &middot; Sultanate of Oman</span>" +
             '<h2 class="tx-hero-title">' +
-            escapeHtml(doctype) +
+            escapeHtml(meta.title || doctype) +
             ' <span lang="ar" dir="rtl">' +
             escapeHtml(meta.ar || "") +
             "</span></h2>" +

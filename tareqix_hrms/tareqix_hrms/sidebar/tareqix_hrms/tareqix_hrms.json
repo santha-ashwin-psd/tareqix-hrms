@@ -43,6 +43,22 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
+   "icon": "\ud83e\uddd1\u200d\ud83d\udcbc",
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Customers",
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "open_in_new_tab": 1,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
    "icon": "\ud83c\udfe2",
    "indent": 0,
    "is_default_module": 0,
@@ -430,7 +446,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-01 12:07:09.920085",
+ "modified": "2026-12-01 12:12:33.942515",
  "modified_by": "Administrator",
  "module": "Tareqix Hrms",
  "name": "Tareqix Hrms",
