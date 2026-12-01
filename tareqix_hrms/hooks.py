@@ -300,6 +300,9 @@ app_include_js = [
     "/assets/tareqix_hrms/js/hrms_theme.js"
 ]
 
+doctype_list_js = {
+    "Site TimeSheet": "public/js/site_timesheet_export.js"
+}
 
 
 fixtures = [

@@ -159,7 +159,7 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Vendor Employee Working Hours",
+   "label": "Employee Working Hours",
    "link_to": "Vendor Employee Working Hours",
    "link_type": "Report",
    "open_in_new_tab": 1,
@@ -446,7 +446,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-01 12:12:33.942515",
+ "modified": "2026-12-01 13:57:58.517114",
  "modified_by": "Administrator",
  "module": "Tareqix Hrms",
  "name": "Tareqix Hrms",
