@@ -1,3 +1,4 @@
+
 // /* ================================================================
 //    TAREQIX HRMS | OMAN MODERN THEME  (v5)
 //    Frappe v16 - light theme + Oman hero + KPI cards
@@ -45,8 +46,129 @@
 //             ar: "كشوف الرواتب",
 //             description: "Monitor payroll processing and payment records.",
 //             eyebrow: "Time & payroll"
+//         },
+//         "Worker": {
+//             ar: "العمال",
+//             description: "Manage workers, vendor staff and their records across Oman.",
+//             eyebrow: "Workforce management"
+//         },
+//         "Site Detail": {
+//             ar: "تفاصيل المواقع",
+//             description: "Manage client sites and project locations where your workforce is deployed.",
+//             eyebrow: "Site management"
+//         },
+//         "Deployments": {
+//             ar: "التكليفات",
+//             description: "Track which workers are deployed to which sites and for how long.",
+//             eyebrow: "Workforce deployment"
+//         },
+//         "Site TimeSheet": {
+//             ar: "سجلات دوام المواقع",
+//             description: "Review daily site attendance, in/out times and total working hours.",
+//             eyebrow: "Site time tracking"
+//         },
+//         "Salary Structure": {
+//             ar: "هياكل الرواتب",
+//             description: "Define salary structures and the components used for payroll.",
+//             eyebrow: "Payroll setup"
+//         },
+//         "Salary Structure Assignment": {
+//             ar: "تعيين هياكل الرواتب",
+//             description: "Assign salary structures to employees and track effective dates.",
+//             eyebrow: "Payroll setup"
+//         },
+//         "Bulk Salary Structure Assignment": {
+//             ar: "التعيين الجماعي لهياكل الرواتب",
+//             description: "Assign salary structures to many employees in one step.",
+//             eyebrow: "Payroll setup"
+//         },
+//         "Salary Slip": {
+//             ar: "قسائم الرواتب",
+//             description: "View and manage employee salary slips and payments.",
+//             eyebrow: "Time & payroll"
+//         },
+//         "Salary Component": {
+//             ar: "مكونات الراتب",
+//             description: "Manage earnings and deductions used in salary structures.",
+//             eyebrow: "Payroll setup"
+//         },
+//         "Oman Labour Rules": {
+//             ar: "قوانين العمل العُماني",
+//             description: "Maintain Oman labour law rules applied to your workforce.",
+//             eyebrow: "Compliance"
+//         },
+//         "Visa and PRO": {
+//             ar: "التأشيرات والعلاقات العامة",
+//             description: "Track visas, labour cards and PRO documents for your workers.",
+//             eyebrow: "Visa & PRO"
+//         },
+//         "Attendance": {
+//             ar: "الحضور",
+//             description: "Monitor daily attendance status across your workforce.",
+//             eyebrow: "Attendance"
+//         },
+//         "Employee Attendance": {
+//             ar: "حضور الموظفين",
+//             description: "Review employee attendance records and working days.",
+//             eyebrow: "Attendance"
 //         }
 //     };
+
+//     /* Case-insensitive DocType lookup (returns the key used in KPI_PAGES) */
+//     const KPI_PAGE_KEYS = {};
+//     Object.keys(KPI_PAGES).forEach(function (key) {
+//         KPI_PAGE_KEYS[key.toLowerCase()] = key;
+//     });
+
+//     function canonicalDoctype(name) {
+//         return KPI_PAGE_KEYS[String(name || "").toLowerCase()] || null;
+//     }
+
+//     /*
+//        KPI definitions (counted in the browser with frappe.client.get_count,
+//        so NO custom Python method is required and user permissions are
+//        respected automatically). Edit labels / filters freely.
+
+//        If you later add a server method that returns
+//        { cards: [{label, value, note, icon, tone}] }, put its dotted path in
+//        SERVER_STATS_METHOD below. It is tried first, then these definitions.
+//     */
+//     const SERVER_STATS_METHOD = "tareqix_hrms.api.hrms_theme.get_page_stats";
+
+//     const KPI_DEFINITIONS = {
+//         "Employee": [
+//             { label: "Total employees", filters: [], note: "All employee records", icon: "users", tone: "green" },
+//             { label: "Active", filters: [["status", "=", "Active"]], note: "Currently working", icon: "deploy", tone: "blue" },
+//             { label: "Inactive / Left", filters: [["status", "in", ["Inactive", "Suspended", "Left"]]], note: "Not currently active", icon: "alert", tone: "red" },
+//             { label: "Added in 30 days", filters: [["creation", ">=", "__DAYS_AGO_30__"]], note: "New records", icon: "pin", tone: "gold" }
+//         ],
+//         "Supplier": [
+//             { label: "Total suppliers", filters: [], note: "All vendors", icon: "box", tone: "green" },
+//             { label: "Enabled", filters: [["disabled", "=", 0]], note: "Active partners", icon: "deploy", tone: "blue" },
+//             { label: "Disabled", filters: [["disabled", "=", 1]], note: "Not in use", icon: "alert", tone: "red" },
+//             { label: "Added in 30 days", filters: [["creation", ">=", "__DAYS_AGO_30__"]], note: "New vendors", icon: "pin", tone: "gold" }
+//         ],
+//         "Company": [
+//             { label: "Total companies", filters: [], note: "Active entities", icon: "building", tone: "green" },
+//             { label: "Group companies", filters: [["is_group", "=", 1]], note: "Parent entities", icon: "users", tone: "blue" },
+//             { label: "Perpetual inventory", filters: [["enable_perpetual_inventory", "=", 1]], note: "Enabled companies", icon: "box", tone: "gold" },
+//             { label: "Added in 30 days", filters: [["creation", ">=", "__DAYS_AGO_30__"]], note: "New entities", icon: "pin", tone: "red" }
+//         ],
+//         "Payroll Entry": [
+//             { label: "Total entries", filters: [], note: "All payroll runs", icon: "card", tone: "green" },
+//             { label: "Draft", filters: [["docstatus", "=", 0]], note: "Awaiting submission", icon: "doc", tone: "gold" },
+//             { label: "Submitted", filters: [["docstatus", "=", 1]], note: "Processed", icon: "deploy", tone: "blue" },
+//             { label: "Cancelled", filters: [["docstatus", "=", 2]], note: "Cancelled runs", icon: "alert", tone: "red" }
+//         ]
+//     };
+
+//     /* Used for every page above that has no specific entry in KPI_DEFINITIONS */
+//     const GENERIC_DEFINITIONS = [
+//         { label: "Total records", filters: [], note: "All records", icon: "doc", tone: "green" },
+//         { label: "Added in 30 days", filters: [["creation", ">=", "__DAYS_AGO_30__"]], note: "This month", icon: "pin", tone: "blue" },
+//         { label: "Added in 7 days", filters: [["creation", ">=", "__DAYS_AGO_7__"]], note: "This week", icon: "deploy", tone: "gold" },
+//         { label: "Added today", filters: [["creation", ">=", "__DAYS_AGO_0__"]], note: "Created today", icon: "building", tone: "green" }
+//     ];
 
 //     /* Icons used by KPI cards (card.icon from the API, else by position) */
 //     const ICONS = {
@@ -252,6 +374,7 @@
 //         }
 
 //         grid.classList.remove("tx-kpi-empty");
+//         grid.style.setProperty("--tx-cols", String(Math.min(cards.length, 4)));
 
 //         grid.innerHTML = cards
 //             .map(function (card, index) {
@@ -281,6 +404,84 @@
 //             .join("");
 //     }
 
+//     function resolveFilters(filters) {
+//         const text = JSON.stringify(filters || []).replace(
+//             /__DAYS_AGO_(\d+)__/g,
+//             function (match, days) {
+//                 return frappe.datetime.add_days(
+//                     frappe.datetime.get_today(),
+//                     -Number(days)
+//                 );
+//             }
+//         );
+
+//         return JSON.parse(text);
+//     }
+
+//     /* One count; resolves to a number, or null when not permitted / failed. */
+//     function countRecords(doctype, filters) {
+//         return new Promise(function (resolve) {
+//             frappe.call({
+//                 method: "frappe.client.get_count",
+//                 type: "GET",
+//                 args: { doctype: doctype, filters: resolveFilters(filters) },
+//                 silent: true,
+//                 callback: function (r) {
+//                     const n = r && r.message;
+//                     resolve(typeof n === "number" ? n : Number(n) || 0);
+//                 },
+//                 error: function () {
+//                     resolve(null);
+//                 }
+//             });
+//         });
+//     }
+
+//     function loadFromDefinitions(doctype) {
+//         const defs =
+//             KPI_DEFINITIONS[canonicalDoctype(doctype)] || GENERIC_DEFINITIONS;
+
+//         return Promise.all(
+//             defs.map(function (def) {
+//                 return countRecords(doctype, def.filters).then(function (value) {
+//                     return {
+//                         label: def.label,
+//                         value: value == null ? "–" : value,
+//                         note: value == null ? "Not available" : def.note,
+//                         icon: def.icon,
+//                         tone: def.tone,
+//                         _ok: value != null
+//                     };
+//                 });
+//             })
+//         ).then(function (cards) {
+//             /* If nothing could be counted, report "no permission". */
+//             return cards.some(function (c) { return c._ok; }) ? cards : [];
+//         });
+//     }
+
+//     function loadFromServer(doctype) {
+//         return new Promise(function (resolve) {
+//             if (!SERVER_STATS_METHOD) {
+//                 resolve(null);
+//                 return;
+//             }
+
+//             frappe.call({
+//                 method: SERVER_STATS_METHOD,
+//                 args: { doctype: doctype },
+//                 silent: true,
+//                 callback: function (r) {
+//                     const cards = r && r.message && r.message.cards;
+//                     resolve(Array.isArray(cards) && cards.length ? cards : null);
+//                 },
+//                 error: function () {
+//                     resolve(null);
+//                 }
+//             });
+//         });
+//     }
+
 //     function fetchKpis(doctype, grid) {
 //         if (!window.frappe || typeof frappe.call !== "function") {
 //             return;
@@ -301,11 +502,11 @@
 //         const token = String(now) + Math.random();
 //         grid.dataset.txToken = token;
 
-//         frappe.call({
-//             method: "tareqix_hrms.api.dashboard.get_page_stats",
-//             args: { doctype: doctype },
-
-//             callback: function (response) {
+//         loadFromServer(doctype)
+//             .then(function (cards) {
+//                 return cards || loadFromDefinitions(doctype);
+//             })
+//             .then(function (cards) {
 //                 /* Ignore late responses (user navigated / re-rendered). */
 //                 if (
 //                     !grid.isConnected ||
@@ -315,19 +516,10 @@
 //                     return;
 //                 }
 
-//                 const cards =
-//                     (response && response.message && response.message.cards) || [];
-
 //                 kpiCache[doctype] = { time: Date.now(), cards: cards };
+//                 console.info("[Tareqix Theme] KPI cards loaded for", doctype, "->", cards.length, "cards");
 //                 renderKpiCards(grid, cards);
-//             },
-
-//             error: function () {
-//                 if (grid.isConnected && grid.dataset.txToken === token) {
-//                     renderKpiCards(grid, (cached && cached.cards) || []);
-//                 }
-//             }
-//         });
+//             });
 //     }
 
 
@@ -361,10 +553,61 @@
 //         return exact || sections[0];
 //     }
 
+//     const rebuildTimes = [];
+
+//     function rebuildAllowed() {
+//         const now = Date.now();
+
+//         while (rebuildTimes.length && now - rebuildTimes[0] > 3000) {
+//             rebuildTimes.shift();
+//         }
+
+//         if (rebuildTimes.length >= 4) {
+//             console.warn(
+//                 "[Tareqix Theme] banner was rebuilt 4 times in 3s - " +
+//                 "another script is removing it. Pausing re-render."
+//             );
+//             return false;
+//         }
+
+//         rebuildTimes.push(now);
+//         return true;
+//     }
+
+//     /* Cheap check used by the observer: is there anything left to do? */
+//     function isUpToDate() {
+//         const enabled = isHrmsRoute();
+
+//         if (
+//             document.documentElement.classList.contains(THEME_CLASS) !== enabled
+//         ) {
+//             return false;
+//         }
+
+//         if (!enabled) {
+//             return !document.querySelector("[data-tx-generated]");
+//         }
+
+//         const route = getRoute();
+//         const doctype = route[1];
+
+//         if (route[0] !== "List" || !canonicalDoctype(doctype)) {
+//             return !document.querySelector("[data-tx-generated]");
+//         }
+
+//         const main = findVisibleMain(doctype);
+
+//         return !!(
+//             main &&
+//             main.querySelector('[data-tx-generated="hero"]') &&
+//             main.querySelector('[data-tx-generated="kpis"]')
+//         );
+//     }
+
 //     function renderSelectedListPage() {
 //         const route = getRoute();
 //         const doctype = route[1];
-//         const meta = KPI_PAGES[doctype];
+//         const meta = KPI_PAGES[canonicalDoctype(doctype)];
 
 //         if (route[0] !== "List" || !meta) {
 //             removeGenerated();
@@ -380,13 +623,19 @@
 //         const hero = main.querySelector('[data-tx-generated="hero"]');
 //         const kpis = main.querySelector('[data-tx-generated="kpis"]');
 
-//         /* Already rendered for this DocType - nothing to do. */
+//         /* Already rendered for this DocType - nothing to do.
+//            (Position is NOT enforced: if another script puts a node above
+//            the banner we must not remove/re-add it, that causes blinking.) */
 //         if (
 //             hero && kpis &&
 //             hero.getAttribute("data-tx-doctype") === doctype &&
-//             main.firstElementChild === hero &&
 //             hero.nextElementSibling === kpis
 //         ) {
+//             return;
+//         }
+
+//         /* Safety: never rebuild in a tight loop. */
+//         if (!rebuildAllowed()) {
 //             return;
 //         }
 
@@ -398,6 +647,7 @@
 //         main.insertBefore(newKpis, main.firstChild);
 //         main.insertBefore(newHero, newKpis);
 
+//         console.info("[Tareqix Theme] banner + KPI shell rendered for:", doctype);
 //         fetchKpis(doctype, newKpis);
 //     }
 
@@ -465,8 +715,8 @@
 //                 return mutation.addedNodes.length || mutation.removedNodes.length;
 //             });
 
-//             if (relevant) {
-//                 scheduleSync(120);
+//             if (relevant && !isUpToDate()) {
+//                 scheduleSync(60);
 //             }
 //         });
 
@@ -480,6 +730,7 @@
 
 //         initialized = true;
 //         window.__tareqixThemeInitialized = true;
+//         console.info("[Tareqix Theme] JS v" + ASSET_VERSION + " initialized");
 
 //         /* Frappe SPA navigation */
 //         if (frappe.router && typeof frappe.router.on === "function") {
@@ -558,11 +809,27 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* ================================================================
-   TAREQIX HRMS | OMAN MODERN THEME  (v5)
+   TAREQIX HRMS | OMAN MODERN THEME  (v6)
    Frappe v16 - light theme + Oman hero + KPI cards
    - Works with Frappe SPA navigation (no page reload needed)
    - Theme applies ONLY inside the Tareqix HRMS workspace
+   - v6: responsive menu drawer (hamburger) for phone / tablet
    ================================================================ */
 
 (function () {
@@ -576,13 +843,19 @@
     const THEME_CLASS = "tareqix-hrms-theme";
     const STYLE_ID = "tareqix-oman-executive-css";
     const FONT_ID = "tareqix-oman-font";
-    const ASSET_VERSION = "5"; // bump when CSS/JS changes
+    const ASSET_VERSION = "6"; // bump when CSS/JS changes
 
     const STYLE_URL = "/assets/tareqix_hrms/css/hrms_theme.css";
     const FONT_URL =
         "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap";
 
     const KPI_CACHE_MS = 15000;
+
+    /* Responsive drawer (phone + tablet). Must match the CSS breakpoint. */
+    const DRAWER_CLASS = "tx-drawer-open";
+    const DRAWER_MAX_WIDTH = 1024;
+    const NAV_BTN_ID = "tx-nav-toggle";
+    const NAV_BACKDROP_ID = "tx-nav-backdrop";
 
     /* Pages that receive the hero + KPI cards (List view only) */
     const KPI_PAGES = {
@@ -752,6 +1025,10 @@
         '<circle cx="459" cy="34" r="17" fill="#139C84"/>' +
         "</svg>";
 
+    const NAV_ICON_SVG =
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">' +
+        '<path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+
 
     /* ============================================================
        STATE
@@ -861,6 +1138,77 @@
                so the stylesheet can safely stay loaded. */
             loadAsset(STYLE_ID, STYLE_URL + "?v=" + ASSET_VERSION);
             loadAsset(FONT_ID, FONT_URL);
+        }
+    }
+
+
+    /* ============================================================
+       RESPONSIVE MENU DRAWER (phone + tablet)
+       - hamburger button + dark backdrop, shown by CSS only
+         on screens <= 1024px
+       - on laptop / desktop the normal sidebar is used and these
+         two elements stay hidden
+    ============================================================ */
+
+    function setDrawerAria(open) {
+        const btn = document.getElementById(NAV_BTN_ID);
+
+        if (btn) {
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+            btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        }
+    }
+
+    function closeDrawer() {
+        document.documentElement.classList.remove(DRAWER_CLASS);
+        setDrawerAria(false);
+    }
+
+    function toggleDrawer() {
+        const open = document.documentElement.classList.toggle(DRAWER_CLASS);
+        setDrawerAria(open);
+    }
+
+    /* Idempotent: creates the button/backdrop once, removes them outside Tareqix. */
+    function ensureNav(enabled) {
+        const btn = document.getElementById(NAV_BTN_ID);
+        const backdrop = document.getElementById(NAV_BACKDROP_ID);
+
+        if (!enabled) {
+            closeDrawer();
+
+            if (btn) { btn.remove(); }
+            if (backdrop) { backdrop.remove(); }
+
+            return;
+        }
+
+        if (!document.body) {
+            return;
+        }
+
+        if (!btn) {
+            const button = document.createElement("button");
+
+            button.id = NAV_BTN_ID;
+            button.type = "button";
+            button.className = "tx-nav-toggle";
+            button.setAttribute("aria-label", "Open menu");
+            button.setAttribute("aria-expanded", "false");
+            button.innerHTML = NAV_ICON_SVG;
+            button.addEventListener("click", toggleDrawer);
+
+            document.body.appendChild(button);
+        }
+
+        if (!backdrop) {
+            const shade = document.createElement("div");
+
+            shade.id = NAV_BACKDROP_ID;
+            shade.className = "tx-nav-backdrop";
+            shade.addEventListener("click", closeDrawer);
+
+            document.body.appendChild(shade);
         }
     }
 
@@ -1144,7 +1492,12 @@
         }
 
         if (!enabled) {
-            return !document.querySelector("[data-tx-generated]");
+            return !document.querySelector("[data-tx-generated]") &&
+                !document.getElementById(NAV_BTN_ID);
+        }
+
+        if (!document.getElementById(NAV_BTN_ID)) {
+            return false;
         }
 
         const route = getRoute();
@@ -1219,6 +1572,7 @@
         const enabled = isHrmsRoute();
 
         setThemeState(enabled);
+        ensureNav(enabled);
 
         if (!enabled) {
             removeGenerated();
@@ -1238,6 +1592,9 @@
     }
 
     function onRouteChange() {
+        /* 0) Close the phone/tablet menu drawer after navigation. */
+        closeDrawer();
+
         /* 1) Instant: switch the theme class with no delay (no flash). */
         setThemeState(isHrmsRoute());
 
@@ -1282,6 +1639,38 @@
         observer.observe(document.body, { childList: true, subtree: true });
     }
 
+    function bindDrawerEvents() {
+        /* Tap a real menu link -> close the drawer (section toggles stay open). */
+        document.addEventListener("click", function (event) {
+            if (!document.documentElement.classList.contains(DRAWER_CLASS)) {
+                return;
+            }
+
+            const target = event.target;
+
+            if (
+                target && target.closest &&
+                target.closest('.body-sidebar a[href]:not([href="#"])')
+            ) {
+                window.setTimeout(closeDrawer, 60);
+            }
+        });
+
+        /* Esc closes the drawer. */
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeDrawer();
+            }
+        });
+
+        /* Rotating / resizing to a wide screen closes the drawer. */
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > DRAWER_MAX_WIDTH) {
+                closeDrawer();
+            }
+        });
+    }
+
     function initialize() {
         if (initialized || window.__tareqixThemeInitialized) {
             return;
@@ -1308,6 +1697,7 @@
             });
         }
 
+        bindDrawerEvents();
         startObserver();
         sync();
         scheduleSync(400);

@@ -1,7 +1,8 @@
 /* ================================================================
-   TAREQIX HRMS | OMAN MODERN THEME  (v5)
+   TAREQIX HRMS | OMAN MODERN THEME  (v6)
    Light, clean design. Scoped to .tareqix-hrms-theme
    (class is toggled by hrms_theme.js, no page reload needed)
+   v6: device-responsive layer added at the END of this file
    ================================================================ */
 
 html.tareqix-hrms-theme,
@@ -665,4 +666,391 @@ body.tareqix-hrms-theme .body-sidebar {
     border-radius: 12px;
     background: #f1faf7 !important;
     box-shadow: none !important;
+}
+
+
+/* ================================================================
+   ================================================================
+   v6  DEVICE RESPONSIVE LAYER
+   Phone  : up to 768px
+   Tablet : up to 1024px   (menu becomes a slide-in drawer)
+   Laptop / Desktop : above 1024px (unchanged layout)
+   Large screens    : 1920px and up
+   ================================================================
+================================================================ */
+
+/* ---- Hamburger + backdrop: hidden by default (laptop / desktop) ---- */
+.tareqix-hrms-theme .tx-nav-toggle,
+.tareqix-hrms-theme .tx-nav-backdrop {
+    display: none;
+}
+
+
+/* ================================================================
+   TABLET + PHONE  (<= 1024px)  - menu drawer
+================================================================ */
+
+@media (max-width: 1024px) {
+
+    /* Hamburger button (top-left, over the navbar) */
+    .tareqix-hrms-theme .tx-nav-toggle {
+        position: fixed;
+        top: max(6px, env(safe-area-inset-top, 0px));
+        left: max(8px, env(safe-area-inset-left, 0px));
+        z-index: 1046;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border: 1px solid var(--tx-line);
+        border-radius: 12px;
+        background: #fff;
+        color: var(--tx-teal);
+        box-shadow: var(--tx-shadow);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .tareqix-hrms-theme .tx-nav-toggle:active {
+        background: var(--tx-teal-soft);
+    }
+
+    /* keep the navbar content clear of the hamburger */
+    .tareqix-hrms-theme .navbar,
+    .tareqix-hrms-theme header.navbar {
+        padding-left: 54px !important;
+    }
+
+    /* Sidebar becomes an off-canvas drawer */
+    .tareqix-hrms-theme .body-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        z-index: 1045 !important;
+        display: flex !important;
+        flex-direction: column;
+        width: 280px !important;
+        max-width: 85vw !important;
+        height: 100% !important;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition: transform .25s ease, visibility .25s ease;
+    }
+
+    html.tareqix-hrms-theme.tx-drawer-open .body-sidebar {
+        transform: none;
+        visibility: visible;
+        box-shadow: 0 0 40px rgba(8, 48, 45, .28) !important;
+    }
+
+    /* Dark backdrop behind the open drawer */
+    .tareqix-hrms-theme .tx-nav-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1044;
+        display: block;
+        background: rgba(8, 48, 45, .45);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s ease;
+    }
+
+    html.tareqix-hrms-theme.tx-drawer-open .tx-nav-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    html.tareqix-hrms-theme.tx-drawer-open body {
+        overflow: hidden !important;
+    }
+
+    /* bigger tap targets for menu items */
+    .tareqix-hrms-theme .body-sidebar .standard-sidebar-item {
+        min-height: 44px;
+    }
+
+    /* Tablet spacing */
+    .tareqix-hrms-theme .layout-main-section {
+        padding: 16px !important;
+    }
+
+    .tareqix-hrms-theme .tx-oman-hero {
+        padding: 30px 28px 70px !important;
+    }
+
+    .tareqix-hrms-theme .tx-kpi-grid {
+        gap: 14px;
+        margin: -42px 16px 20px;
+    }
+
+    /* Lists / tables scroll sideways inside their own card */
+    .tareqix-hrms-theme .frappe-list .result,
+    .tareqix-hrms-theme .list-view-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+
+/* ================================================================
+   PHONE  (<= 768px)
+================================================================ */
+
+@media (max-width: 768px) {
+
+    /* header actions wrap instead of overflowing */
+    .tareqix-hrms-theme .page-head .page-actions,
+    .tareqix-hrms-theme .page-head .standard-actions {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    /* readable text, no iOS zoom-on-focus, comfortable tap targets */
+    .tareqix-hrms-theme input.form-control,
+    .tareqix-hrms-theme textarea.form-control,
+    .tareqix-hrms-theme select.form-control,
+    .tareqix-hrms-theme .form-control,
+    .tareqix-hrms-theme .input-with-feedback,
+    .tareqix-hrms-theme .frappe-control input,
+    .tareqix-hrms-theme .frappe-control select,
+    .tareqix-hrms-theme .frappe-control textarea {
+        font-size: 16px !important;
+    }
+
+    .tareqix-hrms-theme .btn {
+        min-height: 40px;
+    }
+
+    /* hero */
+    .tareqix-hrms-theme .tx-hero-skyline {
+        max-width: 80%;
+        opacity: .55;
+    }
+
+    .tareqix-hrms-theme .tx-hero-description {
+        font-size: 14px;
+    }
+
+    /* cards / forms */
+    .tareqix-hrms-theme .frappe-list .result,
+    .tareqix-hrms-theme .list-view-container {
+        border-radius: 14px !important;
+    }
+
+    .tareqix-hrms-theme .form-section,
+    .tareqix-hrms-theme .form-dashboard-section {
+        border-radius: 14px !important;
+    }
+
+    /* form tabs scroll sideways instead of wrapping */
+    .tareqix-hrms-theme .form-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* dialogs and dropdowns fit the screen */
+    .tareqix-hrms-theme .modal-dialog {
+        max-width: calc(100vw - 16px);
+        margin: 8px auto;
+    }
+
+    .tareqix-hrms-theme .dropdown-menu {
+        max-width: calc(100vw - 16px);
+    }
+}
+
+
+/* ================================================================
+   SMALL PHONES  (<= 480px)
+================================================================ */
+
+@media (max-width: 480px) {
+
+    .tareqix-hrms-theme .layout-main-section {
+        padding: 10px !important;
+    }
+
+    .tareqix-hrms-theme .tx-oman-hero {
+        padding: 24px 16px 62px !important;
+    }
+
+    .tareqix-hrms-theme .tx-hero-eyebrow {
+        padding: 5px 11px;
+        font-size: 11.5px;
+    }
+
+    .tareqix-hrms-theme .tx-kpi-label {
+        font-size: 12px;
+    }
+
+    .tareqix-hrms-theme .tx-kpi-note {
+        font-size: 11.5px;
+    }
+
+    .tareqix-hrms-theme .tx-kpi-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+    }
+}
+
+
+/* ================================================================
+   PHONE IN LANDSCAPE  (short screens)
+================================================================ */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .tareqix-hrms-theme .tx-oman-hero {
+        padding: 18px 24px 52px !important;
+    }
+
+    .tareqix-hrms-theme .tx-hero-title {
+        margin: 8px 0 0;
+    }
+
+    .tareqix-hrms-theme .tx-hero-description {
+        display: none;
+    }
+
+    .tareqix-hrms-theme .tx-kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+
+/* ================================================================
+   TOUCH SCREENS  (no hover) - avoid "stuck" hover effects
+================================================================ */
+
+@media (hover: none) {
+
+    .tareqix-hrms-theme .btn-primary:hover,
+    .tareqix-hrms-theme .btn-primary-dark:hover,
+    .tareqix-hrms-theme .primary-action:hover {
+        transform: none;
+    }
+}
+
+
+/* ================================================================
+   LARGE SCREENS  (>= 1920px)
+================================================================ */
+
+@media (min-width: 1920px) {
+
+    .tareqix-hrms-theme .layout-main-section {
+        max-width: 1760px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .tareqix-hrms-theme .tx-kpi-value {
+        font-size: 36px;
+    }
+}
+
+
+/* ================================================================
+   REDUCED MOTION
+================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tareqix-hrms-theme .body-sidebar,
+    .tareqix-hrms-theme .tx-nav-backdrop {
+        transition: none !important;
+    }
+}
+
+
+/* ================================================================
+   v6.1  PHONE / TABLET FIX
+   Frappe v16 keeps the sidebar's wrapper (and a placeholder) in the
+   page layout, so after the sidebar became a drawer an empty white
+   strip stayed on the left and pushed the content to the right.
+   Collapse those wrappers so the page uses the full width.
+================================================================ */
+
+@media (max-width: 1024px) {
+
+    .tareqix-hrms-theme .body-sidebar-container,
+    .tareqix-hrms-theme .body-sidebar-placeholder {
+        position: static !important;
+        flex: 0 0 0 !important;
+        width: 0 !important;
+        min-width: 0 !important;
+        max-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        transform: none !important;
+        filter: none !important;
+    }
+
+    .tareqix-hrms-theme .body-sidebar-placeholder {
+        display: none !important;
+    }
+
+    .tareqix-hrms-theme .main-section,
+    .tareqix-hrms-theme .page-container {
+        margin-left: 0 !important;
+    }
+
+    .tareqix-hrms-theme .tx-nav-toggle {
+        z-index: 1100;
+    }
+}
+
+
+/* ================================================================
+   v6.2  DRAWER CONTENT FIX
+   Frappe v16 can render the sidebar in its "collapsed" state on small
+   screens (labels / items hidden). Inside the open drawer, always show
+   the full menu: header title, section titles, item labels and items.
+================================================================ */
+
+@media (max-width: 1024px) {
+
+    html.tareqix-hrms-theme.tx-drawer-open .body-sidebar,
+    html.tareqix-hrms-theme.tx-drawer-open .body-sidebar .sidebar-items,
+    html.tareqix-hrms-theme.tx-drawer-open .body-sidebar .sidebar-header,
+    html.tareqix-hrms-theme.tx-drawer-open .body-sidebar .standard-sidebar-section,
+    html.tareqix-hrms-theme.tx-drawer-open .body-sidebar .sidebar-item-container,
+    html.tareqix-hrms-theme.tx-drawer-open .body-sidebar .standard-sidebar-item {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    html.tareqix-hrms-theme.tx-drawer-open .body-sidebar .sidebar-items {
+        height: auto !important;
+        max-height: none !important;
+        width: auto !important;
+        flex: 1 1 auto;
+    }
+
+    html.tareqix-hrms-theme.tx-drawer-open .body-sidebar .sidebar-header .header-title,
+    html.tareqix-hrms-theme.tx-drawer-open .body-sidebar .header-title,
+    html.tareqix-hrms-theme.tx-drawer-open .body-sidebar .sidebar-item-label,
+    html.tareqix-hrms-theme.tx-drawer-open .body-sidebar .section-title,
+    html.tareqix-hrms-theme.tx-drawer-open .body-sidebar .item-anchor span {
+        display: inline-block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        width: auto !important;
+        max-width: none !important;
+        overflow: visible !important;
+        white-space: normal;
+    }
 }
