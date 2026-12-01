@@ -357,7 +357,7 @@ add_to_apps_screen = [
     {
         "name": "tareqix_hrms",
         "logo": "/assets/tareqix_hrms/logo.png",
-        "title": "Tareqix HR",
+        "title": "Tareqix HRMS",
         "route": "/desk/tareqix-hrms",
     }
 ]
