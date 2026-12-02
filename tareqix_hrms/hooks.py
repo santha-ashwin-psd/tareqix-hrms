@@ -363,6 +363,12 @@ add_to_apps_screen = [
         "logo": "/assets/tareqix_hrms/logo.png",
         "title": "Tareqix HRMS",
         "route": "/desk/tareqix-hrms",
+    },
+    {
+        "name": "tareqix_books",
+        "logo": "/assets/tareqix_hrms/images/books_logo.svg",
+        "title": "Tareqix Books",
+        "route": "https://books.tareqix.com/api/method/zoho_books_clone.api.sso.sso_hrms",
     }
 ]
 
