@@ -232,7 +232,7 @@ body.tareqix-hrms-theme .body-sidebar {
 /* ================================================================
    INPUTS
 ================================================================ */
-
+/* 
 .tareqix-hrms-theme input.form-control,
 .tareqix-hrms-theme textarea.form-control,
 .tareqix-hrms-theme select.form-control,
@@ -261,7 +261,50 @@ body.tareqix-hrms-theme .body-sidebar {
 .tareqix-hrms-theme .form-dashboard-section .section-head {
     color: #3a4f4a !important;
     font-weight: 700 !important;
+} */
+
+
+
+
+
+
+/* ================================================================
+   INPUTS
+   (checkbox / radio excluded so Frappe's own checked tick is kept)
+================================================================ */
+
+.tareqix-hrms-theme input.form-control:not([type="checkbox"]):not([type="radio"]),
+.tareqix-hrms-theme textarea.form-control,
+.tareqix-hrms-theme select.form-control,
+.tareqix-hrms-theme .form-control:not([type="checkbox"]):not([type="radio"]),
+.tareqix-hrms-theme .input-with-feedback:not([type="checkbox"]):not([type="radio"]),
+.tareqix-hrms-theme .frappe-control input:not([type="checkbox"]):not([type="radio"]),
+.tareqix-hrms-theme .frappe-control select,
+.tareqix-hrms-theme .frappe-control textarea {
+    background-color: #fff !important;
+    border: 1px solid #dde6e3 !important;
+    border-radius: 12px !important;
+    color: var(--tx-text) !important;
+    box-shadow: none !important;
 }
+
+.tareqix-hrms-theme .form-control:focus:not([type="checkbox"]):not([type="radio"]),
+.tareqix-hrms-theme .input-with-feedback:focus:not([type="checkbox"]):not([type="radio"]),
+.tareqix-hrms-theme .frappe-control input:focus:not([type="checkbox"]):not([type="radio"]),
+.tareqix-hrms-theme .frappe-control select:focus {
+    border-color: var(--tx-teal) !important;
+    box-shadow: 0 0 0 3px rgba(11, 122, 104, .12) !important;
+}
+
+
+
+
+
+
+
+
+
+
 
 
 /* ================================================================
@@ -813,12 +856,29 @@ body.tareqix-hrms-theme .body-sidebar {
     }
 
     /* readable text, no iOS zoom-on-focus, comfortable tap targets */
+
+/*     
     .tareqix-hrms-theme input.form-control,
     .tareqix-hrms-theme textarea.form-control,
     .tareqix-hrms-theme select.form-control,
     .tareqix-hrms-theme .form-control,
     .tareqix-hrms-theme .input-with-feedback,
     .tareqix-hrms-theme .frappe-control input,
+    .tareqix-hrms-theme .frappe-control select,
+    .tareqix-hrms-theme .frappe-control textarea {
+        font-size: 16px !important;
+    }  */
+
+
+
+
+
+    .tareqix-hrms-theme input.form-control:not([type="checkbox"]):not([type="radio"]),
+    .tareqix-hrms-theme textarea.form-control,
+    .tareqix-hrms-theme select.form-control,
+    .tareqix-hrms-theme .form-control:not([type="checkbox"]):not([type="radio"]),
+    .tareqix-hrms-theme .input-with-feedback:not([type="checkbox"]):not([type="radio"]),
+    .tareqix-hrms-theme .frappe-control input:not([type="checkbox"]):not([type="radio"]),
     .tareqix-hrms-theme .frappe-control select,
     .tareqix-hrms-theme .frappe-control textarea {
         font-size: 16px !important;
