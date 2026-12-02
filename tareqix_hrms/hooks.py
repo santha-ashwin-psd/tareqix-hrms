@@ -297,7 +297,8 @@ app_license = "mit"
 
 
 app_include_js = [
-    "/assets/tareqix_hrms/js/hrms_theme.js"
+    "/assets/tareqix_hrms/js/hrms_theme.js",
+    "/assets/tareqix_hrms/js/books_link.js"
 ]
 
 doctype_list_js = {
