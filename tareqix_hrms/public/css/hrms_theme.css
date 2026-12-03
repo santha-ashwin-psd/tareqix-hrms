@@ -1116,3 +1116,73 @@ body.tareqix-hrms-theme .body-sidebar {
         white-space: normal;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   TAREQIX HRMS - DEFINITIVE FULL WIDTH DASHBOARD FIX
+   Target: Custom HTML Block containing #tx-dashboard
+   ============================================================ */
+
+/* 1. Expand the Frappe page containers */
+
+body:has(#tx-dashboard) .layout-main-section,
+body:has(#tx-dashboard) .layout-main-section-wrapper,
+body:has(#tx-dashboard) .page-content,
+body:has(#tx-dashboard) .page-container,
+body:has(#tx-dashboard) .workspace-page,
+body:has(#tx-dashboard) .workspace-container,
+body:has(#tx-dashboard) .container {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+/* 2. Expand the Custom HTML Block and its wrappers */
+
+body:has(#tx-dashboard) .widget-group:has(#tx-dashboard),
+body:has(#tx-dashboard) .widget:has(#tx-dashboard),
+body:has(#tx-dashboard) .widget-body:has(#tx-dashboard),
+body:has(#tx-dashboard) .custom-html-block:has(#tx-dashboard),
+body:has(#tx-dashboard) .frappe-control:has(#tx-dashboard) {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* 3. Make the dashboard occupy the complete available width */
+
+body:has(#tx-dashboard) #tx-dashboard {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    padding: 8px 12px 24px !important;
+}
+
+/* 4. Make dashboard sections fill their available width */
+
+body:has(#tx-dashboard) #tx-dashboard > section {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
