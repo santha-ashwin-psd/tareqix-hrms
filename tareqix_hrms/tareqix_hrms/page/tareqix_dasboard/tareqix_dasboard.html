@@ -1,0 +1,122 @@
+<div class="tx-dashboard" id="tx-dashboard">
+  <section class="tx-welcome">
+    <div class="tx-welcome-pattern"></div>
+    <div class="tx-welcome-copy">
+      <h1 id="tx-greeting">Good morning, Ahmed</h1>
+      <p id="tx-today-label">Your workforce at a glance</p>
+      <div class="tx-actions">
+        <button class="tx-btn tx-btn-gold" data-route="Employee"><span>＋</span> Add Worker</button>
+        <button class="tx-btn" data-route="Attendance"><span>▣</span> Mark Attendance</button>
+        <button class="tx-btn" data-route="Deployments"><span>↗</span> New Deployment</button>
+        <button class="tx-btn" data-route="Payroll Entry"><span>▣</span> Run Payroll</button>
+      </div>
+      <div class="tx-mini-stats">
+        <div><strong id="tx-present-mini">17 / 22</strong><small>Present today</small></div>
+        <div><strong id="tx-expiring-mini">5</strong><small>Documents expiring</small></div>
+        <!-- <div><strong id="tx-payroll-due">3 days</strong><small>Until payroll due</small></div> -->
+      </div>
+    </div>
+    <div class="tx-workforce">
+      <div class="tx-donut tx-donut-workforce" id="tx-workforce-donut"><div><b id="tx-workforce-total">22</b><small>workers</small></div></div>
+      <div class="tx-legend">
+        <span>Total workforce</span>
+        <p><i class="tx-dot tx-yellow"></i> Direct employees <b id="tx-direct-count">12</b></p>
+        <p><i class="tx-dot tx-mint"></i> Vendor staff <b id="tx-vendor-count">10</b></p>
+        <p><i class="tx-dot tx-white"></i> Deployed <b id="tx-deployed-count">17</b></p>
+        <p><i class="tx-dot tx-muted"></i> On bench <b id="tx-bench-count">5</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tx-kpis">
+    <article class="tx-kpi"><div class="tx-kpi-icon blue">♧</div><strong id="tx-active-employees">12</strong><span>Active Employees</span><em>+2 this month</em><svg viewBox="0 0 100 32"><path d="M1 27 C18 22 20 8 37 15 S62 5 99 2"/></svg></article>
+    <article class="tx-kpi"><div class="tx-kpi-icon amber">♙</div><strong id="tx-vendor-staff">10</strong><span>Vendor Staff</span><em class="amber-tag">Across 3 vendors</em><svg viewBox="0 0 100 32"><path d="M1 27 C18 22 20 8 37 15 S62 5 99 2"/></svg></article>
+    <article class="tx-kpi"><div class="tx-kpi-icon green">♧</div><strong id="tx-deployed-today">17</strong><span>Deployed Today</span><em>77% of workforce</em><svg viewBox="0 0 100 32"><path d="M1 27 C18 22 20 8 37 15 S62 5 99 2"/></svg></article>
+    <article class="tx-kpi"><div class="tx-kpi-icon purple">◷</div><strong id="tx-on-bench">5</strong><span>On Bench</span><em class="purple-tag">Ready to deploy</em><svg viewBox="0 0 100 32"><path d="M1 27 C18 22 20 8 37 15 S62 5 99 2"/></svg></article>
+    <article class="tx-kpi"><div class="tx-kpi-icon orange">▤</div><strong id="tx-draft-slips">4</strong><span>Draft Salary Slips</span><em class="amber-tag">Due in 3 days</em><svg viewBox="0 0 100 32"><path d="M1 27 C18 22 20 8 37 15 S62 5 99 2"/></svg></article>
+  </section>
+
+  <section class="tx-shortcuts">
+    <button data-route="Employee"><i>♧</i><span><b>Employees</b><small id="tx-employees-short">12 records</small></span><strong>↗</strong></button>
+    <button data-route="Attendance"><i>▣</i><span><b>Attendance</b><small id="tx-attendance-short">9 records</small></span><strong>↗</strong></button>
+    <button data-route="Payroll Entry"><i>▤</i><span><b>Payroll Entry</b><small id="tx-payroll-short">3 records</small></span><strong>↗</strong></button>
+    <button data-route="Salary Slip"><i>▤</i><span><b>Salary Slips</b><small id="tx-slips-short">5 records</small></span><strong>↗</strong></button>
+  </section>
+
+  <section class="tx-middle-grid">
+    <article class="tx-panel tx-attendance-panel">
+      <header><div><h3>Today&#39;s attendance</h3><small id="tx-attendance-date">Site clock-in, today</small></div><a data-route="Attendance">View sheet</a></header>
+      <div class="tx-attendance-content">
+        <div class="tx-donut tx-donut-attendance" id="tx-attendance-donut"><div><b id="tx-attendance-percent">77%</b><small>present</small></div></div>
+        <div class="tx-key">
+          <p><i class="tx-dot tx-green-dot"></i>Present <b id="tx-present-count">17</b></p>
+          <p><i class="tx-dot tx-yellow"></i>Late <b id="tx-late-count">2</b></p>
+          <p><i class="tx-dot tx-red"></i>Absent <b id="tx-absent-count">1</b></p>
+          <p><i class="tx-dot tx-grey"></i>On leave <b id="tx-leave-count">2</b></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="tx-panel tx-expiry-panel">
+      <header><div><h3>Document expiry alerts</h3><small>Visa, resident card, labour card, passport</small></div><a data-route="Document Expiry Report">Open report</a></header>
+      <div class="tx-expiry-summary">
+        <div class="expired"><b id="tx-expired-count">1</b><small>Expired</small></div>
+        <div class="within7"><b id="tx-within7-count">2</b><small>Within 7 days</small></div>
+        <div class="within30"><b id="tx-within30-count">4</b><small>Within 30 days</small></div>
+      </div>
+      <div class="tx-expiry-list" id="tx-expiry-list">
+        <div class="tx-expiry-row"><i>RK</i><span><b>Rajesh Kumar</b><small>Work visa · Sohar Port</small></span><em class="danger">Expired 2d ago</em></div>
+        <div class="tx-expiry-row"><i>MA</i><span><b>Mohammed Ali</b><small>Resident card · Muscat Airport</small></span><em>In 3 days</em></div>
+        <div class="tx-expiry-row"><i>SH</i><span><b>Shamim Hossain</b><small>Labour card · Duqm</small></span><em>In 6 days</em></div>
+        <div class="tx-expiry-row"><i>AP</i><span><b>Arjun Patel</b><small>Passport · Salalah</small></span><em class="success">In 21 days</em></div>
+      </div>
+    </article>
+
+    <article class="tx-panel tx-company-panel">
+      <header><div><h3>Employees by company</h3><small>Direct employees</small></div></header>
+      <div class="tx-company-chart"><div class="tx-donut tx-donut-company" id="tx-company-donut"><div><b id="tx-company-total">12</b><small>employees</small></div></div></div>
+      <div class="tx-key tx-company-key" id="tx-company-legend">
+        <p><i class="tx-dot blue-dot"></i>PS Digitise <b>9</b></p><p><i class="tx-dot light-blue"></i>Morais <b>3</b></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="tx-panel tx-payroll-chart-panel">
+    <header><div><h3>Net pay monthly</h3><small>Total salary paid · OMR</small></div>
+      <div class="tx-period"><button data-period="Weekly">Weekly</button><button class="active" data-period="Monthly">Monthly</button><button data-period="Yearly">Yearly</button></div>
+    </header>
+    <div class="tx-chart-wrap"><svg id="tx-payroll-chart" viewBox="0 0 900 170" preserveAspectRatio="none" role="img" aria-label="Net pay chart"></svg></div>
+  </section>
+
+  <section class="tx-bottom-grid">
+    <article class="tx-panel tx-sites-panel">
+      <header><div><h3>Deployments by site</h3><small id="tx-site-subtitle">17 workers on site today</small></div><a data-route="Site Detail">All sites</a></header>
+      <div id="tx-sites-list" class="tx-sites-list">
+        <div><span>Sohar Port</span><i><b style="width:100%"></b></i><strong>7</strong></div>
+        <div><span>Duqm Refinery</span><i><b style="width:71%"></b></i><strong>5</strong></div>
+        <div><span>Muscat Airport</span><i><b style="width:43%"></b></i><strong>3</strong></div>
+        <div><span>Salalah Free Zone</span><i><b style="width:29%"></b></i><strong>2</strong></div>
+      </div>
+      <div class="tx-site-note" id="tx-bench-note">5 workers on bench can fill open requests</div>
+    </article>
+    <article class="tx-panel tx-waiting-panel">
+      <header><div><h3>Waiting for you</h3><small>Approvals and pending work</small></div></header>
+      <div id="tx-pending-list">
+        <div><i class="blue">▣</i><span>Leave requests</span><b>2</b></div>
+        <div><i class="green">◷</i><span>Site timesheets</span><b>4</b></div>
+        <div><i class="purple">▤</i><span>Salary slips to submit</span><b>4</b></div>
+        <div><i class="red">♧</i><span>Visa applications</span><b>2</b></div>
+      </div>
+    </article>
+    <article class="tx-panel tx-activity-panel">
+      <header><div><h3>Recent activity</h3><small>Across the company</small></div></header>
+      <div id="tx-activity-list">
+        <div><i class="green">↗</i><span><b>Workers deployed to Sohar Port</b><small>10 min ago · Ahmed</small></span></div>
+        <div><i class="amber">▣</i><span><b>Payroll entry created</b><small>1 hr ago · Fatma</small></span></div>
+        <div><i class="blue">♧</i><span><b>New vendor worker added</b><small>2 hrs ago · Salim</small></span></div>
+        <div><i class="red">⚠</i><span><b>Visa expired: Rajesh Kumar</b><small>Yesterday · System</small></span></div>
+        <div><i class="purple">✓</i><span><b>Attendance marked for Duqm site</b><small>Yesterday · Salim</small></span></div>
+      </div>
+    </article>
+  </section>
+</div>

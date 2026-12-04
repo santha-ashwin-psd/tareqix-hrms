@@ -16,8 +16,8 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Home",
-   "link_to": "Tareqix Hrms",
-   "link_type": "Workspace",
+   "link_to": "tareqix-dasboard",
+   "link_type": "Page",
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Link"
@@ -373,21 +373,6 @@
   },
   {
    "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "label": "Tareqix Finance Report",
-   "link_to": "tareqix-finance-repo",
-   "link_type": "Page",
-   "open_in_new_tab": 1,
-   "show_arrow": 0,
-   "type": "Link"
-  },
-  {
-   "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
@@ -475,9 +460,24 @@
    "open_in_new_tab": 1,
    "show_arrow": 0,
    "type": "Link"
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Project Report",
+   "link_to": "tareqix-finance-repo",
+   "link_type": "Page",
+   "open_in_new_tab": 1,
+   "show_arrow": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-12-03 18:00:49.241610",
+ "modified": "2026-12-04 18:35:56.098924",
  "modified_by": "Administrator",
  "module": "Tareqix Hrms",
  "name": "Tareqix Hrms",
