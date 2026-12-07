@@ -1076,12 +1076,42 @@
     const SERVER_STATS_METHOD = "tareqix_hrms.api.hrms_theme.get_page_stats";
 
     const KPI_DEFINITIONS = {
+        // "Employee": [
+        //     { label: "Total employees", filters: [], note: "All employee records", icon: "users", tone: "green" },
+        //     { label: "Active", filters: [["status", "=", "Active"]], note: "Currently working", icon: "deploy", tone: "blue" },
+        //     { label: "Inactive / Left", filters: [["status", "in", ["Inactive", "Suspended", "Left"]]], note: "Not currently active", icon: "alert", tone: "red" },
+        //     { label: "Added in 30 days", filters: [["creation", ">=", "__DAYS_AGO_30__"]], note: "New records", icon: "pin", tone: "gold" }
+        // ],
         "Employee": [
-            { label: "Total employees", filters: [], note: "All employee records", icon: "users", tone: "green" },
-            { label: "Active", filters: [["status", "=", "Active"]], note: "Currently working", icon: "deploy", tone: "blue" },
-            { label: "Inactive / Left", filters: [["status", "in", ["Inactive", "Suspended", "Left"]]], note: "Not currently active", icon: "alert", tone: "red" },
-            { label: "Added in 30 days", filters: [["creation", ">=", "__DAYS_AGO_30__"]], note: "New records", icon: "pin", tone: "gold" }
-        ],
+    {
+        label: "Total employees",
+        filters: [],
+        note: "All employee records",
+        icon: "users",
+        tone: "green"
+    },
+    {
+        label: "Active",
+        filters: [["status", "=", "Active"]],
+        note: "Currently working",
+        icon: "deploy",
+        tone: "blue"
+    },
+    {
+        label: "Nos Employee on Vacation",
+        filters: [["custom_employee_on_vacation", "=", 1]],
+        note: "Employees currently on vacation",
+        icon: "calendar",
+        tone: "gold"
+    },
+    {
+        label: "Added in 30 days",
+        filters: [["creation", ">=", "__DAYS_AGO_30__"]],
+        note: "New records",
+        icon: "pin",
+        tone: "gold"
+    }
+],
         "Supplier": [
             { label: "Total suppliers", filters: [], note: "All vendors", icon: "box", tone: "green" },
             { label: "Enabled", filters: [["disabled", "=", 0]], note: "Active partners", icon: "deploy", tone: "blue" },
