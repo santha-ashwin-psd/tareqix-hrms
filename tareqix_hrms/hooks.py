@@ -337,6 +337,7 @@ fixtures = [
             ["name", "in", [
                 "Monthly Attendance Sheet - Sign-off",
                 "Salary Slip - Tareqix",
+                "Employee Check in Report"
                 
             ]]
         ]
