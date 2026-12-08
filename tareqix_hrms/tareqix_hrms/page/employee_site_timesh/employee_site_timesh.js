@@ -1923,6 +1923,140 @@ frappe.pages['employee-site-timesh'].on_page_load = function(wrapper) {
                     }
                 }
 
+
+
+                /* =====================================================
+   RESPONSIVE LAYOUT (mobile / tablet / laptop / PC / TV)
+   ===================================================== */
+
+.est-page {
+    width: 100%;
+    max-width: 100%;
+    padding: clamp(12px, 2vw, 28px);
+}
+
+.est-title {
+    font-size: clamp(22px, 3vw, 30px);
+}
+
+/* Toolbar: fields shrink and wrap instead of overflowing */
+.est-toolbar {
+    gap: 12px 16px;
+}
+
+.est-filters {
+    flex: 1 1 420px;
+    min-width: 0;
+}
+
+.est-filter {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+.est-filter input,
+.est-filter select {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Summary cards: automatically fit as many columns as the width allows */
+.est-stats {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+/* Card header: search shrinks and wraps */
+.est-search {
+    min-width: 0;
+    flex: 0 1 260px;
+}
+
+/* Table: keeps column widths and scrolls sideways inside its own card */
+.est-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.est-table {
+    min-width: 1150px;
+}
+
+/* Tablet and small laptop */
+@media (max-width: 1100px) {
+
+    /* Keep the Worker column visible while scrolling sideways */
+    .est-table th:first-child,
+    .est-table td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+    }
+
+    .est-table th:first-child {
+        background: #f6f9fd;
+    }
+
+    .est-table td:first-child {
+        background: #ffffff;
+    }
+
+    .est-table tbody tr:hover td:first-child {
+        background: #f9fbff;
+    }
+}
+
+/* Tablet portrait and phones */
+@media (max-width: 900px) {
+
+    .est-spacer {
+        display: none;
+    }
+
+    .est-filters,
+    .est-standard-shift-actions {
+        width: 100%;
+    }
+
+    .est-standard-shift-actions .est-btn {
+        flex: 1 1 170px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .est-search {
+        flex: 1 1 100%;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .est-card-head {
+        padding: 14px 16px;
+    }
+
+    .est-add-row {
+        width: 100%;
+    }
+}
+
+/* Large screens: PC, TV (scales the whole page proportionally) */
+@media (min-width: 1600px) {
+    .est-page { zoom: 1.15; }
+}
+
+@media (min-width: 1920px) {
+    .est-page { zoom: 1.3; }
+}
+
+@media (min-width: 2560px) {
+    .est-page { zoom: 1.7; }
+}
+
+@media (min-width: 3500px) {
+    .est-page { zoom: 2.4; }
+}
+
             </style>
         `);
     }
@@ -3760,33 +3894,71 @@ row.attr('data-out-date', $('#est-date').val());
 
 
         // OVERLAY DESIGN
+        // overlay.css({
+
+        //     position: 'fixed',
+        //     inset: 0,
+        //     background: 'rgba(0,0,0,0.48)',
+        //     display: 'flex',
+        //     alignItems: 'center',
+        //     justifyContent: 'center',
+        //     zIndex: 99999,
+        //     backdropFilter: 'blur(2px)'
+
+        // });
+
+
         overlay.css({
 
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(0,0,0,0.48)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 99999,
-            backdropFilter: 'blur(2px)'
+    position: 'fixed',
+    inset: 0,
+    background: 'rgba(0,0,0,0.48)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 99999,
+    backdropFilter: 'blur(2px)',
+    padding: '10px',
+    overflowY: 'auto',
+    boxSizing: 'border-box'
 
-        });
+});
 
 
         // DIALOG DESIGN
+        // dialog.css({
+
+        //     width: '360px',
+        //     maxWidth: '95vw',
+        //     background: '#ffffff',
+        //     color: '#111111',
+        //     padding: '22px',
+        //     border: '1px solid #dddddd',
+        //     borderRadius: '12px',
+        //     boxShadow: '0 12px 40px rgba(0,0,0,0.22)'
+
+        // });
+
+
         dialog.css({
 
-            width: '360px',
-            maxWidth: '95vw',
-            background: '#ffffff',
-            color: '#111111',
-            padding: '22px',
-            border: '1px solid #dddddd',
-            borderRadius: '12px',
-            boxShadow: '0 12px 40px rgba(0,0,0,0.22)'
+    width: '360px',
+    maxWidth: '95vw',
+    maxHeight: '95vh',
+    overflowY: 'auto',
+    boxSizing: 'border-box',
+    background: '#ffffff',
+    color: '#111111',
+    padding: '22px',
+    border: '1px solid #dddddd',
+    borderRadius: '12px',
+    boxShadow: '0 12px 40px rgba(0,0,0,0.22)',
+    zoom: window.innerWidth >= 3500 ? 2.4
+        : window.innerWidth >= 2560 ? 1.7
+        : window.innerWidth >= 1920 ? 1.3
+        : window.innerWidth >= 1600 ? 1.15 : 1
 
-        });
+});
 
 
         // TITLE DESIGN
@@ -3915,8 +4087,8 @@ row.attr('data-out-date', $('#est-date').val());
         // CLOCK DESIGN
         overlay.find('.est-clock').css({
 
-            width: '220px',
-            height: '220px',
+            width: 'min(220px, 100%)',
+            height: 'auto',
             maxWidth: '100%',
             aspectRatio: '1',
             position: 'relative',

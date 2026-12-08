@@ -1178,7 +1178,7 @@ window.vewh_ui = (function () {
 		${V}.datatable .dt-header { width: 100% !important; max-width: 100% !important; }
 		${V}.datatable .dt-scrollable {
 			border: 0 !important; width: 100% !important; max-width: 100% !important;
-			overflow-x: auto !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch;
+			overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch;
 		}
 		${V}.datatable .dt-header .dt-cell, ${V}.datatable .dt-header .dt-cell--header { background: #F8FAFC !important; border-color: #E3E8EF !important; }
 		${V}.datatable .dt-header .dt-cell__content { font-size: 12.5px; font-weight: 700; color: #6B778A; padding: 12px 10px; }
@@ -1272,6 +1272,45 @@ window.vewh_ui = (function () {
 		$("body").toggleClass("vewh-active", is_this_report());
 	}
 
+	// function adjust_layout() {
+	// 	if (!is_this_report()) return;
+	// 	var qr = frappe.query_report;
+	// 	if (!qr || !qr.page) return;
+	// 	var $scope = $(qr.page.wrapper);
+	// 	var $wrap = $scope.find(".report-wrapper").first();
+	// 	if (!$wrap.length) return;
+
+	// 	var dt = qr.datatable;
+	// 	if (dt && typeof dt.setDimensions === "function") {
+	// 		try { dt.setDimensions(); } catch (e) {}
+	// 	}
+
+	// 	var $scroll = $scope.find(".datatable .dt-scrollable").first();
+	// 	if ($scroll.length) {
+	// 		var rect = $scroll[0].getBoundingClientRect();
+	// 		var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+	// 		var footerH = $scope.find(".report-footer, .datatable-footer, .report-wrapper + .text-muted").outerHeight(true) || 0;
+	// 		var availH = Math.floor(vh - Math.max(rect.top, 60) - footerH - 24);
+	// 		var minH = Math.min(280, Math.max(180, Math.floor(vh * 0.42)));
+	// 		var targetMaxH = Math.max(minH, availH);
+
+	// 		$scroll.css({
+	// 			"max-height": targetMaxH + "px",
+	// 			"width": "100%",
+	// 			"overflow-x": "auto",
+	// 			"overflow-y": "auto"
+	// 		});
+
+	// 		var $body = $scroll.find(".dt-body").first();
+	// 		if ($body.length) {
+	// 			var contentH = $body[0].scrollHeight || 0;
+	// 			if (contentH > 0) {
+	// 				$scroll.css("height", Math.max(72, Math.min(contentH + 12, targetMaxH)) + "px");
+	// 			}
+	// 		}
+	// 	}
+	// }
+
 	function adjust_layout() {
 		if (!is_this_report()) return;
 		var qr = frappe.query_report;
@@ -1287,27 +1326,16 @@ window.vewh_ui = (function () {
 
 		var $scroll = $scope.find(".datatable .dt-scrollable").first();
 		if ($scroll.length) {
-			var rect = $scroll[0].getBoundingClientRect();
-			var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-			var footerH = $scope.find(".report-footer, .datatable-footer, .report-wrapper + .text-muted").outerHeight(true) || 0;
-			var availH = Math.floor(vh - Math.max(rect.top, 60) - footerH - 24);
-			var minH = Math.min(280, Math.max(180, Math.floor(vh * 0.42)));
-			var targetMaxH = Math.max(minH, availH);
+			var total_rows = (qr.data || []).length;
+			var full_h = (total_rows * 60) + 20; // 60 = your cellHeight
 
 			$scroll.css({
-				"max-height": targetMaxH + "px",
+				"max-height": "none",
+				"height": Math.max(120, full_h) + "px",
 				"width": "100%",
 				"overflow-x": "auto",
-				"overflow-y": "auto"
+				"overflow-y": "hidden"
 			});
-
-			var $body = $scroll.find(".dt-body").first();
-			if ($body.length) {
-				var contentH = $body[0].scrollHeight || 0;
-				if (contentH > 0) {
-					$scroll.css("height", Math.max(72, Math.min(contentH + 12, targetMaxH)) + "px");
-				}
-			}
 		}
 	}
 

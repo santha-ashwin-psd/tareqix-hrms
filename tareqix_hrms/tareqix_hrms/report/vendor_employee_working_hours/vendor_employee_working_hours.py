@@ -1163,6 +1163,7 @@ def get_columns(summary_view):
 			{"label": _("Site"), "fieldname": "site", "fieldtype": "Data", "width": 140},
 			{"label": _("Trade"), "fieldname": "trade", "fieldtype": "Link", "options": "Designation", "width": 120},
 			{"label": _("Civil ID"), "fieldname": "civil_id", "fieldtype": "Data", "width": 130},
+        	{"label": _("Nationality"), "fieldname": "nationality", "fieldtype": "Data", "width": 120},
 			{"label": _("First IN"), "fieldname": "first_in", "fieldtype": "Data", "width": 160},
 			{"label": _("Last OUT"), "fieldname": "last_out", "fieldtype": "Data", "width": 160},
 			{"label": _("Normal Hrs"), "fieldname": "normal_hours", "fieldtype": "Data", "width": 110},
@@ -1200,7 +1201,9 @@ def get_employees(filters):
 			employee_name,
 			custom_employee_type AS employee_type,
 			vendor,
-			company
+			company,
+            civil_id AS civil_id,
+            nationality AS nationality
 		FROM `tabEmployee`
 		WHERE {" AND ".join(conditions)}
 		""",
@@ -1410,7 +1413,7 @@ def get_day_rows(filters):
 
 			"site": ts.custom_current_site,
 			"trade": ts.custom_trade,
-			"civil_id": ts.custom_civil_id,
+			"civil_id": emp.civil_id or ts.custom_civil_id,
 
 			"date": ts.custom_date,
 			"first_in": in_datetime,
@@ -1418,6 +1421,8 @@ def get_day_rows(filters):
 
 			"normal_hours": ts.custom_normal_hrs,
 			"hours": total_hours,
+   
+            "nationality": emp.nationality,
 
 			"status": ts.custom_attendance or "Not Set",
 
