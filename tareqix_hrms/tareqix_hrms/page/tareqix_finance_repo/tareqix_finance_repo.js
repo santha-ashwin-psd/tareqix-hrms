@@ -1239,13 +1239,13 @@ const PFR_CSS = `
 
 /* customer dropdown */
 .pfr .cd{position:relative}
-.pfr .cd-btn{display:flex;align-items:center;gap:.7em;min-width:17em;padding:.6em .9em;border:1px solid rgba(255,255,255,.28);border-radius:.6em;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;user-select:none;backdrop-filter:blur(6px)}
+.pfr .cd-btn{display:flex;align-items:center;gap:.7em;min-width:min-width:min(17em,100%);max-width:100%;padding:.6em .9em;border:1px solid rgba(255,255,255,.28);border-radius:.6em;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;user-select:none;backdrop-filter:blur(6px)}
 .pfr .cd-btn:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5)}
 .pfr .cd-k{font-size:.72em;color:#bfdbfe;text-transform:uppercase;letter-spacing:.08em}
 .pfr .cd-lb{flex:1;font-size:.92em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:16em}
 .pfr .cd-ch{width:1em;height:1em;flex:none;transition:transform .2s}
 .pfr .cd.open .cd-ch{transform:rotate(180deg)}
-.pfr .cd-pn{display:none;position:absolute;right:0;top:calc(100% + .5em);width:min(26em,calc(100vw - 2em));background:#fff;border-radius:.8em;padding:.6em;z-index:999;box-shadow:0 1em 2.6em rgba(15,23,42,.3);border:1px solid var(--line);color:var(--ink)}
+.pfr .cd-pn{display:none;position:fixed;left:0;top:0;width:26em;max-width:calc(100vw - 1em);background:#fff;border-radius:.8em;padding:.6em;z-index:1050;box-shadow:0 1em 2.6em rgba(15,23,42,.3);border:1px solid var(--line);color:var(--ink)}
 .pfr .cd.open .cd-pn{display:block}
 .pfr .cd-sr{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:.5em;padding:.55em .8em;font-size:.9em;font-family:inherit;outline:0;color:var(--ink);margin-bottom:.5em;height:auto;box-shadow:none}
 .pfr .cd-sr:focus{border-color:var(--acc);background:#fff}
@@ -1349,7 +1349,6 @@ const PFR_CSS = `
 /* phone */
 @media (max-width:640px){
   .pfr .top h1{font-size:1.25em}.pfr .rf,.pfr .cd,.pfr .cd-btn{width:100%}.pfr .cd-btn{min-width:0}.pfr .cd-lb{max-width:none}
-  .pfr .cd-pn{left:0;right:0;width:auto}
   .pfr .main{padding:.9em .7em}.pfr .ph,.pfr .prh{padding:.9em}.pfr .sec.full{padding:0 .8em 1em}.pfr .secgrid{padding:.8em}.pfr .pb{padding:.3em .8em .8em}
   .pfr .prt .net{margin-left:0;width:100%}
   .pfr .kpis{grid-template-columns:1fr 1fr}
@@ -1359,6 +1358,9 @@ const PFR_CSS = `
 @media (min-width:2400px){.pfr .top{padding:1.6em 3em}.pfr .main{padding:1.8em 3em}}
 @media (min-height:1000px) and (min-width:1100px){.pfr .main{padding-top:2em}}
 @media (max-height:600px){.pfr .top{padding:.8em 1.4em}.pfr .cd-ls{max-height:40vh}}
+
+.pfr .top>div{min-width:0}
+.pfr .rf{min-width:0;max-width:100%}
 `;
 
 // ==================================================================
@@ -1682,6 +1684,33 @@ function pfrOverallView(m) {
 // ==================================================================
 // SECTION 7 — CUSTOMER DROPDOWN + SHOW
 // ==================================================================
+
+
+// keeps the customer dropdown inside the visible page area on every screen size / sidebar state
+function pfrPlaceDropdown() {
+  const box = document.getElementById('pfr-cd');
+  if (!box || !box.classList.contains('open')) return;
+  const btn = box.querySelector('.cd-btn'), pn = box.querySelector('.cd-pn'), ls = box.querySelector('.cd-ls');
+  const root = box.closest('.pfr') || document.body;
+  const b = btn.getBoundingClientRect(), r = root.getBoundingClientRect();
+  const gap = 8, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const minL = Math.max(r.left, 0) + gap, maxR = Math.min(r.right, vw) - gap;   // visible page area (beside the sidebar)
+  const fs = parseFloat(getComputedStyle(box).fontSize) || 16;
+  const w = Math.min(26 * fs, Math.max(maxR - minL, 200));
+  const left = Math.max(minL, Math.min(b.right - w, maxR - w));                 // right-aligned to button, never outside the area
+  let top = b.bottom + 6;
+  const room = vh - top - gap;
+  if (room < 220 && b.top > room) {                                             // not enough space below → open upwards
+    const h = Math.min(pn.offsetHeight || 300, b.top - gap * 2);
+    top = Math.max(gap, b.top - h - 6);
+  }
+  pn.style.left = left + 'px'; pn.style.top = top + 'px'; pn.style.width = w + 'px'; pn.style.right = 'auto';
+  ls.style.maxHeight = Math.max(140, Math.min(vh - top - gap - 4.5 * fs, 22 * fs)) + 'px';
+}
+
+
+
+
 function pfrFillSelector() {
   PFR_LIST = pfrBuildCustomers(PFR_RAW);
   PFR_SITE_BY_NAME = {}; PFR_SITE_BY_ID = {};
@@ -1706,10 +1735,22 @@ function pfrFillSelector() {
     box.querySelectorAll('.cd-it').forEach(it => { const ok = it.dataset.k === 'ALL' ? !q : (it.dataset.n || '').includes(q); it.style.display = ok ? '' : 'none'; if (ok) n++; });
     box.querySelector('.cd-em').style.display = n ? 'none' : '';
   };
-  btn.onclick = e => { e.stopPropagation(); box.classList.toggle('open'); if (box.classList.contains('open')) { sr.value = ''; sr.oninput(); sr.focus(); } };
+  btn.onclick = e => { e.stopPropagation(); box.classList.toggle('open'); if (box.classList.contains('open')) { sr.value = ''; sr.oninput(); pfrPlaceDropdown(); try { sr.focus({preventScroll: true}); } catch (x) { sr.focus(); } } };
   box.querySelector('.cd-pn').onclick = e => e.stopPropagation();
   box.querySelectorAll('.cd-it').forEach(it => it.onclick = () => { box.classList.remove('open'); pfrPick(it.dataset.k); });
-  if (!window.__pfrDocBound) { window.__pfrDocBound = true; document.addEventListener('click', () => { const b = document.getElementById('pfr-cd'); if (b) b.classList.remove('open'); }); }
+  
+  //if (!window.__pfrDocBound) { window.__pfrDocBound = true; document.addEventListener('click', () => { const b = document.getElementById('pfr-cd'); if (b) b.classList.remove('open'); }); }
+
+
+  if (!window.__pfrDocBound) {
+    window.__pfrDocBound = true;
+    document.addEventListener('click', () => { const b = document.getElementById('pfr-cd'); if (b) b.classList.remove('open'); });
+    ['resize', 'orientationchange'].forEach(ev => window.addEventListener(ev, pfrPlaceDropdown));
+    window.addEventListener('scroll', pfrPlaceDropdown, true);                  // also catches Frappe's inner scroll containers
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { const b = document.getElementById('pfr-cd'); if (b) b.classList.remove('open'); } });
+  }
+
+
 }
 
 function pfrPick(key) { pfrLog('customer selected →', key); PFR_STATE.customer = key; pfrShow(); try { window.scrollTo({top: 0, behavior: 'smooth'}); } catch (e) {} }
